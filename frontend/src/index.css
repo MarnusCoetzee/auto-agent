@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  * {
+    border-color: theme("colors.border.DEFAULT");
+  }
+  ::selection {
+    background-color: theme("colors.accent.DEFAULT");
+    color: theme("colors.accent.contrast");
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors
+           disabled:opacity-50 disabled:cursor-not-allowed h-9 px-3;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-contrast hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-elev text-fg border border-border hover:bg-[#1c2129];
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-fg-muted hover:bg-bg-elev hover:text-fg;
+  }
+  .btn-danger {
+    @apply btn bg-transparent text-danger border border-danger/40 hover:bg-danger/10;
+  }
+  .input {
+    @apply w-full rounded-md border border-border bg-bg-panel px-3 py-2 text-sm text-fg
+           placeholder:text-fg-dim focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/60;
+  }
+  .textarea {
+    @apply input min-h-[120px] font-mono leading-relaxed;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-bg-panel;
+  }
+  .label {
+    @apply block text-xs font-medium text-fg-muted mb-1.5 uppercase tracking-wider;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium border;
+  }
+}
+
+/* React Flow overrides */
+.react-flow__background {
+  background-color: theme("colors.bg.DEFAULT") !important;
+}
+.react-flow__node {
+  font-family: theme("fontFamily.sans");
+}
+.react-flow__handle {
+  width: 9px !important;
+  height: 9px !important;
+  background: theme("colors.fg.muted") !important;
+  border: 2px solid theme("colors.bg.DEFAULT") !important;
+}
+.react-flow__edge-path {
+  stroke: theme("colors.fg.muted");
+  stroke-width: 1.5;
+}
+.react-flow__controls {
+  background: theme("colors.bg.panel") !important;
+  border: 1px solid theme("colors.border.DEFAULT") !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: theme("colors.bg.panel") !important;
+  border: none !important;
+  border-bottom: 1px solid theme("colors.border.DEFAULT") !important;
+  color: theme("colors.fg.DEFAULT") !important;
+  fill: theme("colors.fg.DEFAULT") !important;
+}
+.react-flow__controls-button:hover {
+  background: theme("colors.bg.elev") !important;
+}
+
+/* Status colors for nodes */
+.node-status-pending { @apply border-border; }
+.node-status-running { @apply border-accent; box-shadow: 0 0 0 2px theme("colors.accent.DEFAULT" / 30%); }
+.node-status-completed { @apply border-accent/60; }
+.node-status-failed { @apply border-danger; }
+.node-status-skipped { @apply border-fg-dim; }
